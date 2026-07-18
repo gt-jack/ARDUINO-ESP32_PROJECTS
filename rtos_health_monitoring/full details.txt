@@ -1,0 +1,299 @@
+# RTOS-Based Compact Health Monitoring System.
+
+## 📌 Project Overview
+
+The **RTOS-Based Compact Health Monitoring System** is an embedded systems project developed using the **ESP32** microcontroller and **FreeRTOS**. The system continuously monitors a patient's health parameters while also providing basic home automation through voice commands.
+
+The project demonstrates **multitasking in embedded systems** by running multiple tasks simultaneously without blocking each other.
+
+---
+
+# Features
+
+### 🩺 Health Monitoring
+
+* Measures room temperature using DHT11.
+* Measures room humidity.
+* Measures body temperature using an analog temperature sensor.
+* Measures pulse rate using an analog pulse sensor.
+* Displays all health information on a 0.96-inch OLED display.
+
+### 🎤 Voice Controlled Home Automation
+
+* Voice-controlled Light ON/OFF.
+* Voice-controlled Fan ON/OFF.
+* Voice-controlled Emergency Buzzer.
+
+### ⚡ FreeRTOS Multitasking
+
+Three independent tasks run simultaneously:
+
+* Sensor Task
+* Display Task
+* Voice Control Task
+
+Each task executes independently, improving responsiveness and system performance.
+
+---
+
+# Hardware Used
+
+| Component                              | Quantity    |
+| -------------------------------------- | ----------- |
+| ESP32 Dev Board                        | 1           |
+| DHT11 Temperature & Humidity Sensor    | 1           |
+| Analog Temperature Sensor (LM35/TMP36) | 1           |
+| Pulse Sensor                           | 1           |
+| SSD1306 OLED Display (128x64)          | 1           |
+| 4-Channel Relay Module                 | 1           |
+| VC02 Voice Recognition Module          | 1           |
+| Buzzer                                 | 1           |
+| Jumper Wires                           | As Required |
+| Breadboard                             | 1           |
+
+---
+
+# Software Used
+
+* Arduino IDE
+* ESP32 Board Package
+* FreeRTOS (Built into ESP32 Arduino Core)
+* Adafruit SSD1306 Library
+* Adafruit GFX Library
+* DHT Sensor Library
+
+---
+
+# Libraries Required
+
+```cpp
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+#include <DHT.h>
+```
+
+Install these libraries using the Arduino Library Manager.
+
+---
+
+# Pin Configuration
+
+## Sensors
+
+| Sensor                  | ESP32 Pin |
+| ----------------------- | --------- |
+| DHT11                   | GPIO4     |
+| Body Temperature Sensor | GPIO35    |
+| Pulse Sensor            | GPIO34    |
+
+---
+
+## OLED Display
+
+| OLED | ESP32  |
+| ---- | ------ |
+| SDA  | GPIO21 |
+| SCL  | GPIO22 |
+| VCC  | 3.3V   |
+| GND  | GND    |
+
+---
+
+## Relay Module
+
+| Device                 | GPIO   |
+| ---------------------- | ------ |
+| Light Relay            | GPIO25 |
+| Fan Relay              | GPIO26 |
+| Emergency Buzzer Relay | GPIO27 |
+
+---
+
+## VC02 Voice Module
+
+| VC02 | ESP32        |
+| ---- | ------------ |
+| TX   | GPIO16 (RX2) |
+| RX   | GPIO17 (TX2) |
+| VCC  | 5V           |
+| GND  | GND          |
+
+Baud Rate:
+
+```
+9600
+```
+
+---
+
+# FreeRTOS Task Structure
+
+## 1. Sensor Task
+
+Reads:
+
+* Room Temperature
+* Humidity
+* Body Temperature
+* Pulse Sensor
+
+Runs every:
+
+```
+1000 ms
+```
+
+---
+
+## 2. Display Task
+
+Displays:
+
+* Room Temperature
+* Humidity
+* Body Temperature
+* Heart Rate
+
+Updates OLED every:
+
+```
+2000 ms
+```
+
+---
+
+## 3. Voice Task
+
+Receives commands from the VC02 Voice Recognition Module.
+
+Supported Commands:
+
+| Command | Action        |
+| ------- | ------------- |
+| 0xA0    | Light ON      |
+| 0xA1    | Light OFF     |
+| 0xB0    | Fan ON        |
+| 0xB1    | Fan OFF       |
+| 0xC0    | Emergency ON  |
+| 0xC1    | Emergency OFF |
+
+Runs every:
+
+```
+50 ms
+```
+
+---
+
+# Project Workflow
+
+```
+                +------------------+
+                |     ESP32        |
+                +--------+---------+
+                         |
+      +------------------+------------------+
+      |                  |                  |
+      |                  |                  |
+Sensor Task        Display Task       Voice Task
+      |                  |                  |
+      |                  |                  |
+Reads Sensors      OLED Display      UART Voice Module
+      |                                   |
+      |                                   |
+Body Temp                             Light Relay
+Humidity                              Fan Relay
+Pulse                                 Buzzer Relay
+```
+
+---
+
+# OLED Display Output
+
+```
+SMART HEALTH MONITOR
+
+Room Temp : 31.5 C
+Humidity  : 68 %
+Body Temp : 36.4 C
+Pulse     : 78 BPM
+```
+
+---
+
+# Repository Structure
+
+```
+RTOS-Smart-Health-Monitor/
+
+│
+├── README.md
+├── Smart_Health_Monitor.ino
+├── images/
+│   ├── circuit_diagram.png
+│   ├── oled_output.jpg
+│   └── prototype.jpg
+└── LICENSE
+```
+
+---
+
+# Future Improvements
+
+* MAX30102 Heart Rate & SpO₂ Sensor Integration
+* Wi-Fi Based Health Monitoring
+* MQTT Communication
+* Blynk IoT Dashboard
+* Firebase Data Logging
+* GSM Emergency Alerts
+* GPS Tracking
+* Mobile Application
+* Automatic Health Report Generation
+
+---
+
+# Learning Outcomes
+
+This project helped in understanding:
+
+* Embedded Systems Programming
+* ESP32 Development
+* FreeRTOS Multitasking
+* UART Communication
+* I2C Communication
+* Analog Sensor Interfacing
+* OLED Display Programming
+* Relay Control
+* Voice Recognition Systems
+* Real-Time Task Scheduling
+
+---
+
+# Applications
+
+* Smart Home Healthcare
+* Elderly Patient Monitoring
+* Hospital Monitoring Systems
+* Home Automation
+* Voice-Controlled Embedded Systems
+* Embedded Systems Learning
+* FreeRTOS Demonstration Projects
+
+---
+
+# Author
+
+**Giritharan R**
+
+Electronics and Communication Engineering (ECE)
+
+Embedded Systems | IoT | PCB Design | FreeRTOS | ESP32
+
+---
+
+# License
+
+This project is released under the **MIT License**.
+
+You are free to use, modify, and distribute this project for educational and personal purposes.
